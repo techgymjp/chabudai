@@ -22,7 +22,7 @@ export const AD_UNITS = {
     },
     production: {
       interstitial: 'ca-app-pub-6411535997477460/6244446236',
-      rewarded: 'ca-app-pub-6411535997477460/9613229075',
+      rewarded: 'ca-app-pub-6411535997477460/1449530532',
       banner: 'ca-app-pub-6411535997477460/7557527906',
     },
   },
