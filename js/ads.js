@@ -18,10 +18,12 @@ export const AD_UNITS = {
     test: {
       interstitial: 'ca-app-pub-3940256099942544/4411468910',
       rewarded: 'ca-app-pub-3940256099942544/1712485313',
+      banner: 'ca-app-pub-3940256099942544/2435281174',
     },
     production: {
-      interstitial: 'ca-app-pub-6411535997477460/8380038451',
+      interstitial: 'ca-app-pub-6411535997477460/6244446236',
       rewarded: 'ca-app-pub-6411535997477460/9613229075',
+      banner: 'ca-app-pub-6411535997477460/7557527906',
     },
   },
 };
@@ -39,7 +41,7 @@ export function createAds(sfx) {
   let ready = false;           // 広告をリクエストしてよい状態（初期化と同意確認が済んだ）
   let showing = false;
   let privacyRequired = false; // 「広告の設定」を利用者が開けるようにする必要があるか（EU など）
-  // バナー（プレイ中以外の画面の下端）。iOS は広告ユニットを作るまで出さない（ids.banner がない）
+  // バナー（プレイ中以外の画面の下端）。ids.banner がない OS では出さない
   let wantBanner = false;      // 今の画面でバナーを出したいか
   let bannerState = 'none';    // none（未作成）/ shown / hidden
   const waiters = {};          // 表示中の広告が閉じたときに呼ぶ処理
