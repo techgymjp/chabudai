@@ -47,7 +47,6 @@ const store = {
 
 const state = {
   screen: 'title',
-  mode: 'touch',
   voice: [],
   disp: { acc: 0, gyro: 0, voice: 0 },
   timer: null,
@@ -114,7 +113,6 @@ $('btnStart').addEventListener('click', () => {
     state.micGranted = micOk;
     audio.attachMic();
     setTimeout(() => {
-      state.mode = sensors.motionSeen ? 'motion' : 'touch';
       audio.pop();
       showReady();
     }, 600);
@@ -137,31 +135,22 @@ function showReady() {
     chip(t('chip.compass'), sensors.compassSeen),
     chip(t('chip.mic'), state.micGranted),
   ].join('');
-  const motion = state.mode === 'motion';
-  $('howtoMotion').classList.toggle('hidden', !motion);
-  $('howtoTouch').classList.toggle('hidden', motion);
-  $('btnMode').textContent = t(motion ? 'ready.toTouch' : 'ready.toMotion');
-  $('btnMode').classList.toggle('hidden', !sensors.motionSeen);
   $('windBonus').innerHTML = t('ready.wind', { v: `+${TAILWIND.toFixed(1)}m/s` });
   $('windBonus').classList.toggle('hidden', !state.tailwind);
   show('ready');
 }
-
-$('btnMode').addEventListener('click', () => {
-  state.mode = state.mode === 'motion' ? 'touch' : 'motion';
-  showReady();
-});
 
 $('btnArm').addEventListener('click', () => {
   audio.unlock();
   if (IOS_APP && state.micGranted && !audio.micOk) audio.requestMic().then(() => audio.attachMic());
   state.voice = [];
   state.disp = { acc: 0, gyro: 0, voice: 0 };
-  if (state.mode === 'motion') sensors.startRecording(onThrow);
-  else touch.start(onThrow);
-  const motion = state.mode === 'motion';
-  $('hudSub').textContent = t(motion ? 'hud.subMotion' : 'hud.subTouch');
-  $('hudTitle').innerHTML = t(motion ? 'hud.titleMotion' : 'hud.titleTouch');
+  // どの端末でも同じ画面・同じ操作にする（端末によって機能を隠さない）。
+  // センサーで振り上げても、画面をフリックしても投げられ、先に投げた方を使う
+  sensors.startRecording(onThrow);
+  touch.start(onThrow);
+  $('hudSub').textContent = t('hud.subMotion');
+  $('hudTitle').innerHTML = t('hud.titleMotion');
   clearTimeout(state.timer);
   state.timer = setTimeout(forceThrow, 15000);
   show('hud');
@@ -176,8 +165,9 @@ function cancelThrow() {
 }
 $('btnCancel').addEventListener('click', cancelThrow);
 
+// 時間切れ：センサーがある端末はセンサーの記録で、ない端末はタッチの記録で投げる
 function forceThrow() {
-  if (state.mode === 'motion') sensors.finishNow();
+  if (sensors.motionSeen) sensors.finishNow();
   else touch.finishNow();
 }
 
@@ -193,7 +183,10 @@ function analyzeVoice() {
 }
 
 function onThrow(m) {
+  if (state.screen !== 'hud') return; // もう片方の操作で、すでに投げている
   clearTimeout(state.timer);
+  sensors.stopRecording();
+  touch.stop();
   const voice = analyzeVoice();
   m.voiceDb = voice.db;
   m.voiceTime = voice.time;
@@ -337,8 +330,10 @@ function updateHud() {
   const now = performance.now() / 1000;
   const db = audio.level();
   if (db != null) state.voice.push({ t: now, db });
-  const src = state.mode === 'motion' ? sensors.live : touch.live;
-  const sc = meterScores({ accPeak: src.lin, jerkPeak: 0, gyroPeak: src.gyro, spinDeg: 0, voiceDb: db, voiceTime: 0 }, db != null);
+  const sc = meterScores({
+    accPeak: Math.max(sensors.live.lin, touch.live.lin), jerkPeak: 0,
+    gyroPeak: Math.max(sensors.live.gyro, touch.live.gyro), spinDeg: 0, voiceDb: db, voiceTime: 0,
+  }, db != null);
   const D = state.disp;
   D.acc = Math.max(sc.acc, D.acc * 0.93);
   D.gyro = Math.max(sc.gyro, D.gyro * 0.93);
@@ -346,7 +341,7 @@ function updateHud() {
   $('mAcc').style.width = `${D.acc * 100}%`;
   $('mGyro').style.width = `${D.gyro * 100}%`;
   $('mVoice').style.width = `${Math.min(1, D.voice) * 100}%`;
-  const spin = state.mode === 'motion' ? sensors.yaw : touch.spin;
+  const spin = Math.abs(sensors.yaw) >= Math.abs(touch.spin) ? sensors.yaw : touch.spin;
   $('mSpin').textContent = `${Math.round(Math.abs(spin))}°`;
   $('mDir').textContent = sensors.heading != null ? dirName(sensors.heading) : '--';
   world.agitation = Math.max(D.acc, D.voice * 0.7);

@@ -53,20 +53,16 @@
   <section id="ready" class="screen hidden panel">
     <div class="best"><span data-i18n="ready.best">自己ベスト</span> <b id="bestVal">--</b></div>
     <div id="windBonus" class="wind-bonus hidden"></div>
-    <ol id="howtoMotion" class="howto">
+    <!-- 遊び方はどの端末でも同じ。センサーで振り上げても、画面をフリックしても投げられる -->
+    <ol class="howto">
       <li data-i18n="ready.m1">スマホを横向きに持って、競技場（前）の方を向いて立つ</li>
       <li data-i18n="ready.m2">「構える」を押す</li>
       <li data-i18n-html="ready.m3">砲丸投げのように<b>クルッと1回転</b>して正面に戻り、<b>叫びながら</b>スマホを<b>振り上げる！</b></li>
-    </ol>
-    <ol id="howtoTouch" class="howto hidden">
-      <li data-i18n="ready.t1">「構える」を押す</li>
-      <li data-i18n-html="ready.t2">画面を指で<b>ぐるぐる回して</b>勢いをつける</li>
-      <li data-i18n-html="ready.t3">そのまま<b>右上にシュッ！</b>とフリック（叫ぶと気合アップ）</li>
+      <li data-i18n-html="ready.touch">振れないとき（タブレット・パソコンなど）は、画面を指で<b>ぐるぐる回して右上にフリック</b>しても投げられます</li>
     </ol>
     <div id="ehou" class="ehou"></div>
     <div id="chips" class="chips"></div>
     <button id="btnArm" class="btn big" data-i18n="ready.arm">構える</button>
-    <button id="btnMode" class="link"></button>
     <!-- web-only -->
     <a id="getAppReady" class="get-app-link hidden" href="https://play.google.com/store/apps/details?id=jp.techgym.chabudai" target="_blank" rel="noopener" data-i18n="title.getApp">Android アプリ版（Google Play）</a>
     <!-- /web-only -->

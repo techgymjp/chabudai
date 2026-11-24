@@ -213,5 +213,6 @@ JET STRIKE で API キーと証明書を作ってあれば、それを使い回�
 | 投げたあとの効果音が小さい | 本体の消音スイッチ（着信/消音）がオフか確認する。それでも小さいときは Claude Code に伝える |
 | App Store の審査で「Xcode が古い」と言われる | Xcode を最新版に更新してから Archive し直す |
 | 審査で「Guideline 5.6 - Developer Code of Conduct」（審査中に機能を隠している） | Web 版だけの部分（Google Play へのリンクと、iPhone・iPad では隠す処理、撮影用のフック）がアプリにも入っていたのが原因と考えられる。今は `npm run build:app`（`ios:sync`・`ios:release` が使う）がアプリに入れる前に取り除く。端末や日付で出し分ける機能は、アプリには入れない |
+| 5.6 がもう一度（Web 版だけの部分を取り除いたあと） | iPhone 用アプリは iPad と Apple シリコンの Mac でも動き、審査はそれらの端末でも行われる。センサーがない端末では操作方法が切り替わる・ボタンが出ないなど、**端末によって画面が変わる**ことが「隠した機能」に見えたと考えられる。今は、どの端末でも同じ画面にし、センサーで振り上げても画面をフリックしても投げられるようにした。審査メモに「試した端末」と「センサーがない端末での遊び方」を書き、**スマホを振っている様子を別のカメラで撮った動画**（画面収録ではない）を添付する。App Store Connect の「価格および配信状況」で、Mac（Apple シリコン）と Apple Vision Pro での配信をオフにしておくと安全 |
 | GitHub Actions の Archive で「maximum number of certificates」 | 以前の自動署名が実行のたびに開発用の証明書を作っていた。今は登録済みの配布用証明書と、API で作るプロファイル（「chabudai App Store (GitHub Actions)」）だけで署名する。上限に近ければ、developer.apple.com の「Certificates」で使っていない Apple Development の証明書を取り消してよい |
 | 本番広告とテスト広告の取り違え | App Store 用は必ず `npm run ios:release`。Xcode から実機で試すときは `npm run ios:sync` に戻す |

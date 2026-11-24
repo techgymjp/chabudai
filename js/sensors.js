@@ -202,7 +202,7 @@ export class TouchThrow {
   }
 
   start(onThrow) {
-    Object.assign(this, { active: true, on: onThrow, pts: [], spin: 0, lastA: null, lastT: 0, gyroPeak: 0, down: false });
+    Object.assign(this, { active: true, on: onThrow, pts: [], spin: 0, lastA: null, lastT: 0, gyroPeak: 0, down: false, live: { lin: 0, gyro: 0 } });
   }
 
   stop() {
