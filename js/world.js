@@ -456,7 +456,9 @@ export class World {
     if (this.best > 0) {
       const label = t('flag.best', { d: this.best.toFixed(2) });
       ctx.font = `11px ${FONT}`;
-      const near = Math.abs(this.sx(this.best) - this.sx(WORLD_RECORD)) < ctx.measureText(label).width + 20;
+      // 2 つのラベル（どちらも旗の位置で中央ぞろえ）の半分の幅の和より近ければ重なる
+      const halfWidths = (ctx.measureText(label).width + ctx.measureText(t('flag.wr', { d: WORLD_RECORD })).width) / 2;
+      const near = Math.abs(this.sx(this.best) - this.sx(WORLD_RECORD)) < halfWidths + 16;
       flag(this.best, '#f1c40f', label, near ? 26 : 0);
     }
     if (this.landX != null) {
