@@ -1,6 +1,6 @@
 // 競技場のシミュレーションと描画
 import {
-  drawDad, drawTable, drawDish, drawSky, drawStands, drawMinimap, outlinedText, rr, FONT,
+  drawDad, drawTable, drawDish, drawSky, drawStands, drawMinimap, outlinedText, rr, font,
   TABLE_HW, TABLE_HH, DISH_LAYOUT, DISH_COLOR, FOOD_COLOR, DAD_HANDS_UP,
 } from './render.js';
 import { WORLD_RECORD, SECTOR_HALF } from './physics.js';
@@ -455,7 +455,7 @@ export class World {
     flag(WORLD_RECORD, '#e74c3c', t('flag.wr', { d: WORLD_RECORD }));
     if (this.best > 0) {
       const label = t('flag.best', { d: this.best.toFixed(2) });
-      ctx.font = `11px ${FONT}`;
+      ctx.font = font(11);
       // 2 つのラベル（どちらも旗の位置で中央ぞろえ）の半分の幅の和より近ければ重なる
       const halfWidths = (ctx.measureText(label).width + ctx.measureText(t('flag.wr', { d: WORLD_RECORD })).width) / 2;
       const near = Math.abs(this.sx(this.best) - this.sx(WORLD_RECORD)) < halfWidths + 16;
@@ -475,7 +475,7 @@ export class World {
       const foul = this.launch.foul;
       flag(this.landX, foul ? '#ff3030' : '#ffd400', foul ? t('flag.foul') : '');
       const label = `${this.landX.toFixed(2)}m`;
-      ctx.font = `30px ${FONT}`;
+      ctx.font = font(30);
       const half = ctx.measureText(label).width / 2 + 8;
       outlinedText(ctx, label, Math.min(this.W - half, Math.max(half, this.sx(this.landX))), this.groundY - 100, 30, foul ? '#ff8080' : '#ffe14d', '#222');
     }
@@ -520,7 +520,7 @@ export class World {
       ay = this.sy(this.dad.pose > 0.5 ? 1.6 : 1.05);
       if (ax < 0) return;
     }
-    ctx.font = `17px ${FONT}`;
+    ctx.font = font(17);
     const w = ctx.measureText(b.text).width + 24;
     const h = 36;
     const bx = Math.min(Math.max(ax - w * 0.25, 8), this.W - w - 8);

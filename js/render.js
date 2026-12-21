@@ -7,7 +7,23 @@ const lerpP = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
 const OUT = '#3b2416';
 const SKIN = '#f1c28f';
 const SKIN_D = '#d9a46e';
-export const FONT = '"Dela Gothic One", "Hiragino Sans", "Noto Sans JP", sans-serif';
+// 見出し用フォント。中国語・韓国語・タイ語・アラビア語では Dela Gothic One を数字やラテン文字だけに使う（style.css と同じ考え方）
+const FONTS = {
+  'zh-TW': '"Dela Latin", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif',
+  ko: '"Dela Latin", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif',
+  th: '"Dela Latin", "Thonburi", "Noto Sans Thai", "Leelawadee UI", sans-serif',
+  ar: '"Dela Latin", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif',
+};
+let fontFamily = '"Dela Gothic One", "Hiragino Sans", "Noto Sans JP", sans-serif';
+let fontWeight = '400';
+export function setFontLang(lang) {
+  fontFamily = FONTS[lang] || '"Dela Gothic One", "Hiragino Sans", "Noto Sans JP", sans-serif';
+  fontWeight = FONTS[lang] ? '900' : '400';
+}
+// canvas 用の font 指定（例: font(30) → '400 30px "Dela Gothic One", …'）
+export function font(px) {
+  return `${fontWeight} ${px}px ${fontFamily}`;
+}
 
 export function rr(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -506,7 +522,7 @@ export function drawMinimap(ctx, x, y, size, dist, lateral, foul, maxD) {
 }
 
 export function outlinedText(ctx, text, x, y, size, fill = '#fff', stroke = '#222', align = 'center') {
-  ctx.font = `${size}px ${FONT}`;
+  ctx.font = font(size);
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';

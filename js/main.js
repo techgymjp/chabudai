@@ -2,7 +2,8 @@ import { SensorHub, TouchThrow } from './sensors.js';
 import { AudioFX } from './audio.js';
 import { World } from './world.js';
 import { computeLaunch, meterScores, rankIndex, tipKey, dirIndex, ehouOf, WORLD_RECORD, TAILWIND } from './physics.js';
-import { t, dirLabel, applyI18n, setLang } from './i18n.js';
+import { t, dirLabel, applyI18n, setLang, getLang, onLangChange, LANGS } from './i18n.js';
+import { setFontLang } from './render.js';
 import { createAds } from './ads.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,9 +13,14 @@ const plugin = (name) => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.
 // iOS アプリでは、投げるたびにマイクを閉じて開き直す（アプリが許可を持っているので確認画面は出ない）
 const IOS_APP = NATIVE && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios';
 const dirName = (deg) => dirLabel(dirIndex(deg));
+// 数値と単位（12.3° や 0.4 m/s）を左から右の並びで固定する。アラビア語（右から左）で並びが崩れないように
+const ltr = (s) => `\u2066${s}\u2069`;
+const isoNum = (s) => s.replace(/-?\d+(?:\.\d+)?°?/g, (x) => ltr(x));
 const rankTitle = (d) => t(`rank.${rankIndex(d)}`);
 
 applyI18n();
+setFontLang(getLang());
+onLangChange(setFontLang);
 // web-only:start（Web 版だけ。アプリには入れない：scripts/build-web.js が消す）
 // Web 版では Android アプリ版（Google Play）へのリンクを出す。Android アプリを入れられない iPhone・iPad のブラウザでは出さない
 const APPLE_DEVICE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -24,7 +30,10 @@ if (!NATIVE && !APPLE_DEVICE) {
 }
 // web-only:end
 // タイトル画面の言語切り替え
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+const langSel = $('langSel');
+LANGS.forEach(([code, name]) => langSel.add(new Option(name, code)));
+langSel.value = getLang();
+langSel.addEventListener('change', () => setLang(langSel.value));
 // シェア時に載せるURL（ゲームの紹介記事）
 const SHARE_URL = 'https://techgym.jp/column/claude-code-game-chabudai/';
 const canvas = $('game');
@@ -241,10 +250,10 @@ function showResult() {
     [t('st.voice'), hasMic && m.voiceDb != null ? `${Math.round(m.voiceDb)} dB` : t('st.noMic'), s.voice],
   ].map(([k, v, sc]) => `<tr><th>${k}</th><td>${v}</td><td>${bar(sc)}</td></tr>`);
   const extra = [
-    [t('st.elev'), t('st.elevV', { e: Math.round(L.elev), a: Math.round(L.angle) })],
+    [t('st.elev'), isoNum(t('st.elevV', { e: Math.round(L.elev), a: Math.round(L.angle) }))],
     [t('st.dir'), m.heading != null ? `${dirName(m.heading)}${L.ehouHit ? ` <b class="lucky">${t('st.ehou')}</b>` : ''}` : t('st.unknown')],
-    [t('st.dev'), `${t(L.lateral >= 0 ? 'st.right' : 'st.left')} ${Math.abs(L.lateral).toFixed(1)}°${L.foul ? t('st.outside') : ''}`],
-    [t('st.wind'), `${t(L.wind >= 0 ? 'st.tail' : 'st.head')} ${Math.abs(L.wind).toFixed(1)} m/s`],
+    [t('st.dev'), `${t(L.lateral >= 0 ? 'st.right' : 'st.left')} ${ltr(`${Math.abs(L.lateral).toFixed(1)}°`)}${L.foul ? t('st.outside') : ''}`],
+    [t('st.wind'), `${t(L.wind >= 0 ? 'st.tail' : 'st.head')} ${ltr(`${Math.abs(L.wind).toFixed(1)} m/s`)}`],
     [t('st.v0'), `${Math.round(L.v0 * 3.6)} km/h`],
   ].map(([k, v]) => `<tr><th>${k}</th><td colspan="2">${v}</td></tr>`);
   $('resTable').innerHTML = rows.concat(extra).join('');

@@ -42,7 +42,7 @@
     <!-- web-only: Web 版だけ。アプリには入れない（scripts/build-web.js が消す） -->
     <a id="getApp" class="get-app hidden" href="https://play.google.com/store/apps/details?id=jp.techgym.chabudai" target="_blank" rel="noopener"><span class="get-app-icon">▶</span><span data-i18n="title.getApp">Android アプリ版（Google Play）</span></a>
     <!-- /web-only -->
-    <p class="lang-sel"><button class="lang-btn" data-lang="ja">日本語</button><button class="lang-btn" data-lang="en">English</button></p>
+    <p class="lang-sel"><label><span aria-hidden="true">🌐</span><select id="langSel" data-lang-select aria-label="Language"></select></label></p>
     <p class="legal">
       <span id="buildInfo"></span>
       <a href="https://techgym.jp/privacy-policy/" data-i18n-href="url.privacy" target="_blank" rel="noopener" data-i18n="legal.privacy">プライバシーポリシー</a>
@@ -51,7 +51,7 @@
   </section>
 
   <section id="ready" class="screen hidden panel">
-    <div class="best"><span data-i18n="ready.best">自己ベスト</span> <b id="bestVal">--</b></div>
+    <div class="best"><span data-i18n="ready.best">自己ベスト</span> <b id="bestVal" dir="ltr">--</b></div>
     <div id="windBonus" class="wind-bonus hidden"></div>
     <!-- 遊び方はどの端末でも同じ。センサーで振り上げても、画面をフリックしても投げられる -->
     <ol class="howto">
@@ -75,7 +75,7 @@
       <div class="meter"><span data-i18n="hud.acc">腕力</span><div class="bar"><i id="mAcc"></i></div></div>
       <div class="meter"><span data-i18n="hud.gyro">キレ</span><div class="bar"><i id="mGyro"></i></div></div>
       <div class="meter"><span data-i18n="hud.voice">気合</span><div class="bar"><i id="mVoice"></i></div></div>
-      <div class="meter-row"><span><span data-i18n="hud.spin">回転</span> <b id="mSpin">0°</b></span><span><span data-i18n="hud.dir">向き</span> <b id="mDir">--</b></span></div>
+      <div class="meter-row"><span><span data-i18n="hud.spin">回転</span> <b id="mSpin" dir="ltr">0°</b></span><span><span data-i18n="hud.dir">向き</span> <b id="mDir">--</b></span></div>
     </div>
     <button id="btnCancel" class="btn small ghost" data-i18n="hud.cancel">やめる</button>
   </section>
