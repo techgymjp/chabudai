@@ -1,0 +1,38 @@
+name: Deploy Web to GitHub Pages
+
+# 既定ブランチに push すると、Web 版（www/）を GitHub Pages に公開する
+# 公開先: https://techgymjp.github.io/chabudai/
+# 最初に一度だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする
+on:
+  push:
+    branches: [claude/confident-wright-vapuja]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build web
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: deployment
+        uses: actions/deploy-pages@v4

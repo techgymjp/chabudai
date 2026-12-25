@@ -34,8 +34,8 @@ const langSel = $('langSel');
 LANGS.forEach(([code, name]) => langSel.add(new Option(name, code)));
 langSel.value = getLang();
 langSel.addEventListener('change', () => setLang(langSel.value));
-// シェア時に載せるURL（ゲームの紹介記事）
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-chabudai/';
+// シェア時に載せるURL（Web 版のゲーム。GitHub Pages）
+const SHARE_URL = 'https://techgymjp.github.io/chabudai/';
 const canvas = $('game');
 const ctx = canvas.getContext('2d');
 const sensors = new SensorHub();

@@ -51,7 +51,9 @@ python3 -m http.server 8000
 
 iPhone ではモーションセンサーの許可ダイアログが出るので「許可」を選んでください。
 
-Vercel に置く場合は `vercel.json` の設定で `npm run build` を実行し、`www/` を公開します（Android アプリに同梱するのと同じファイルです）。
+Web 版は GitHub Pages（https://techgymjp.github.io/chabudai/ ）で公開しています。既定ブランチに push すると、`.github/workflows/pages.yml` が `npm run build` を実行し、`www/` を公開します（Android アプリに同梱するのと同じファイルです）。
+
+以前の公開先の Vercel（https://chabudai-eight.vercel.app 、`vercel.json`）も残しています。Google Play・AdMob に登録した URL がそちらを指しているため、消さないでください。
 
 見出しのフォント（Dela Gothic One）は、ゲームで使う文字だけに絞ったものを `fonts/` に同梱しています。
 新しい文字を画面に足して、その文字だけ別のフォントになる場合は、元のフォントから作り直してください
