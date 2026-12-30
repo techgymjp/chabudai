@@ -9,6 +9,8 @@ for (const item of ['index.html', 'style.css', 'js', 'fonts', 'icon.svg', 'manif
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
+// シェアしたときのプレビュー画像（OGP）。Web 版だけで使うので、アプリには入れない
+if (process.env.APP_BUILD !== '1') fs.copyFileSync(path.join(root, 'ogp.png'), path.join(out, 'ogp.png'));
 // アプリ（Android / iOS）に同梱するときは、Web 版だけの部分（ストアへのリンク、撮影用のフックなど）を取り除く。
 // iOS の審査では、端末によって出し分ける機能は「審査中に隠した機能」と見なされるため、アプリには最初から入れない
 if (process.env.APP_BUILD === '1') {
