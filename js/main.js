@@ -35,7 +35,8 @@ LANGS.forEach(([code, name]) => langSel.add(new Option(name, code)));
 langSel.value = getLang();
 langSel.addEventListener('change', () => setLang(langSel.value));
 // シェア時に載せるURL（Web 版のゲーム。GitHub Pages）
-const SHARE_URL = 'https://techgymjp.github.io/chabudai/';
+// ?s=1 は X に残っていた画像なしの古いカードを使わせないため（OGP を後から足したので）
+const SHARE_URL = 'https://techgymjp.github.io/chabudai/?s=1';
 const canvas = $('game');
 const ctx = canvas.getContext('2d');
 const sensors = new SensorHub();
